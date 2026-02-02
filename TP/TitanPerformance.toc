@@ -1,0 +1,51 @@
+## Interface: 120001, 120000, 110207, 50503, 20505, 11508
+## Title: Titan Panel [|cffeda55fPerformance|r] |cff00aa009.0.2|r
+## Version: 9.0.2
+## IconTexture: Interface\AddOns\TitanPerformance\TitanPerformance
+## Notes: Adds FPS and Garbage collection information to Titan Panel
+## Author: Titan Panel Development Team
+## SavedVariables: TitanPerfDB
+## OptionalDeps: 
+## Dependencies: Titan
+
+# Core (чистые функции - тестируются без WoW)
+Core\ModuleLoader.lua
+Core\Constants.lua
+Core\Utils.lua
+Core\Formatters.lua
+Core\MetricsCalculator.lua
+Core\SessionLogic.lua
+Core\StageLogic.lua
+Core\StuckDetector.lua
+
+# Ports (интерфейсы/контракты)
+Ports\DatabasePort.lua
+Ports\WoWApiPort.lua
+Ports\TimePort.lua
+Ports\EventBusPort.lua
+Ports\LoggerPort.lua
+
+# Adapters (реализации интерфейсов)
+Adapters\SavedVariablesAdapter.lua
+Adapters\WoWApiAdapter.lua
+Adapters\SystemTimeAdapter.lua
+Adapters\PrintLoggerAdapter.lua
+Adapters\EventBusAdapter.lua
+
+# Domain (сервисы с явными зависимостями)
+Domain\SessionService.lua
+Domain\StageService.lua
+Domain\EventService.lua
+Domain\StuckService.lua
+Domain\StatsService.lua
+
+# UI (только отображение)
+UI\StatsPanelUI.lua
+UI\StatusIndicatorUI.lua
+UI\SlashCommandsUI.lua
+
+# Integration (сборка)
+Integration.lua
+
+# Legacy (оригинальный Titan Panel модуль - оставлен для совместимости)
+TitanPerformance.lua
